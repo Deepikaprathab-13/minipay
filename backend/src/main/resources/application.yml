@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: minipay
+  # Default = H2 in-memory database, so the app runs with zero setup.
+  # Use the "mysql" profile for MySQL (see application-mysql.yml / docker-compose.yml).
+  datasource:
+    url: jdbc:h2:mem:minipay;MODE=MySQL;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # Override with the JWT_SECRET environment variable in real deployments (min 32 characters).
+    secret: ${JWT_SECRET:minipay-dev-secret-change-me-in-production-0123456789}
+    expiration-hours: 12
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  seed-demo-data: true
