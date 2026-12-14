@@ -1,4 +1,4 @@
-# 💸 MiniPay — Digital Wallet with Safe Money Transfers
+﻿# 💸 MiniPay — Digital Wallet with Safe Money Transfers
 
 A full-stack wallet app: add money, **send money to other users by email**, and see your transaction history.
 The focus is on doing money **correctly**: every transfer is all-or-nothing, balances can never go negative, and a double-click or network retry never pays twice.
@@ -77,4 +77,15 @@ cd backend && mvn verify
 - HTTP flow: register → top-up → transfer → history, 401 without token, validation errors
 
 ## 📸 Screenshots
-_Add screenshots here (docs/ folder)._
+**Wallet: send money and see recent activity**
+
+![Wallet](docs/wallet.png)
+
+**Safe by design: insufficient balance is rejected, balance unchanged**
+
+![Insufficient balance](docs/error.png)
+
+**Transaction history**
+
+![History](docs/history.png)
+
